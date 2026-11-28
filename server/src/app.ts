@@ -17,6 +17,7 @@ import { adminRouter } from './routes/admin.routes.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
   const allowedOrigins = [
     env.frontendUrl,
