@@ -40,34 +40,3 @@ CREATE POLICY "Enable update for matches" ON public.matches FOR UPDATE USING (tr
 DROP POLICY IF EXISTS "Enable update for communities" ON public.communities;
 CREATE POLICY "Enable update for communities" ON public.communities FOR UPDATE USING (true);
 
--- 3. Seed dedicated demo Admin profile for verification & testing
-INSERT INTO public.profiles (
-  id,
-  clerk_user_id,
-  display_name,
-  role,
-  age_group,
-  area_id,
-  bio,
-  onboarding_completed,
-  account_status,
-  is_demo_profile,
-  is_login_enabled
-)
-VALUES (
-  '00000000-0000-0000-0000-000000000999',
-  'demo_clerk_admin',
-  'TeamUp Admin',
-  'admin',
-  '18_and_above',
-  (SELECT id FROM public.areas WHERE slug = 'changanassery-town'),
-  'Platform administrator for TeamUp Changanassery.',
-  true,
-  'active',
-  true,
-  false
-)
-ON CONFLICT (id) DO UPDATE SET
-  role = 'admin',
-  account_status = 'active',
-  clerk_user_id = 'demo_clerk_admin';
